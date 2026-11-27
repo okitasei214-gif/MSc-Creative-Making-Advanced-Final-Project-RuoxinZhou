@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Low-fidelity Prototype</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262a32'/%3E%3Cpath d='M16 23s-7-4.6-7-9.5C9 10.5 11 9 13 9c1.3 0 2.4.7 3 1.7C16.6 9.7 17.7 9 19 9c2 0 4 1.5 4 4.5C23 18.4 16 23 16 23z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef0f4; --paper:#ffffff; --block:#d6dae2; --block-2:#e6e9ef; --line:#c7ccd6;
+  --ink:#20242e; --muted:#6a7180; --accent:#262a32; --accent-soft:#e9ebef; --accent-line:#c2c7d0;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0}
+.phone{width:100vw;height:100vh;max-height:100vh;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(min-width:768px){
+  .stage{padding:24px}
+  .phone{width:390px;height:820px;max-height:calc(100vh - 48px);border-radius:34px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(30,40,60,.18)}
+}
+/* status bar: hidden on real phones, only shown inside desktop phone frame */
+.statusbar{display:none;flex:0 0 auto;height:34px;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600}
+.statusbar .sb-icons{display:flex;gap:6px;align-items:center}
+@media(min-width:768px){.statusbar{display:flex}}
+/* screens */
+.screens{flex:1 1 auto;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none;flex-direction:column;background:var(--paper)}
+.view.active{display:flex}
+.view-body{flex:1 1 auto;overflow-y:auto;padding:6px 18px 20px}
+/* header */
+.app-header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px 10px}
+.icon-btn{width:44px;height:44px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}
+.icon-btn:active{background:var(--block-2)}
+.app-header h2{font-size:17px;font-weight:700;flex:1;min-width:0}
+/* generic blocks */
+.ph{background:var(--block);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.ph.dashed{background:var(--block-2);border:1.5px dashed var(--line)}
+.section-label{margin:16px 2px 10px;font-size:13px;font-weight:700;color:var(--ink)}
+/* buttons */
+.btn{min-height:48px;width:100%;border:none;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--accent-line)}
+.btn.line{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:40px;font-size:13px;padding:0 12px}
+.btn:active{filter:brightness(.96)}
+/* entry */
+.hero-card{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.avatar-lg{width:84px;height:84px;border-radius:16px;flex:0 0 auto}
+.hero-card .meta{flex:1;min-width:0}
+.hero-card h3{font-size:18px;margin-bottom:3px}
+.hero-card .rel{font-size:13px;color:var(--muted)}
+.entry-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.entry-row{display:flex;gap:10px}
+.entry-row .btn{flex:1}
+/* search & filters */
+.search{display:flex;align-items:center;gap:8px;background:var(--block-2);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px}
+.search input{border:none;background:transparent;flex:1;min-width:0;font-size:16px;outline:none;color:var(--ink)}
+.chips{display:flex;gap:8px;margin:12px 0 4px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center}
+.chip.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.scene-card{display:flex;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:var(--radius);margin-bottom:12px;cursor:pointer;background:var(--paper);align-items:center}
+.scene-card:active{background:var(--block-2)}
+.scene-thumb{width:74px;height:74px;border-radius:11px;flex:0 0 auto}
+.scene-info{flex:1;min-width:0}
+.scene-info h4{font-size:15px;margin-bottom:5px}
+.scene-meta{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;background:var(--block-2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:2px 8px}
+.remove-btn{flex:0 0 auto}
+.empty-state{display:none;text-align:center;color:var(--muted);font-size:13px;padding:30px 10px;border:1.5px dashed var(--line);border-radius:var(--radius)}
+/* create form */.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;font-size:16px;outline:none}
+.c-chips{display:flex;gap:8px;flex-wrap:wrap}
+.c-chip{min-height:38px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center}
+.c-chip.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bg-opt{min-height:84px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line)}
+.bg-opt.on{border:2px solid var(--accent)}
+.bg-opt .ph{height:100%;border-radius:10px}
+/* chat */
+#view-chat{background:var(--block-2)}
+.chat-hud{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,.86);border-bottom:1px solid var(--line)}
+.chat-hud .name{font-size:15px;font-weight:700;flex:1;min-width:0}
+.chat-scroll{flex:1 1 auto;overflow-y:auto;padding:14px 14px 10px;display:flex;flex-direction:column;gap:12px}
+.narration{background:rgba(255,255,255,.78);border:1px dashed var(--line);border-radius:11px;padding:10px 12px;font-size:13px;color:var(--muted);max-width:90%;line-height:1.55}
+.bubble{max-width:80%;padding:10px 13px;border-radius:15px;font-size:14.5px;position:relative}
+.bubble.ai{background:var(--paper);border:1.5px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px;white-space:pre-wrap}
+.bubble.me{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.voice-inline{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:9px;padding:5px 10px;cursor:pointer;min-height:32px}
+.bubble.me .act-line{display:block;margin-top:6px;font-size:12.5px;opacity:.85;border-top:1px solid rgba(255,255,255,.35);padding-top:5px}
+/* typing indicator */
+.typing{align-self:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:15px;border-bottom-left-radius:5px;padding:12px 14px;display:flex;gap:5px;align-items:center}
+.typing .td{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite ease-in-out}
+.typing .td:nth-child(2){animation-delay:.2s}
+.typing .td:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+/* composer */
+.composer{flex:0 0 auto;background:var(--paper);border-top:1px solid var(--line);padding:8px 12px 12px}
+.seg{display:flex;background:var(--block-2);border-radius:11px;padding:3px;margin-bottom:8px}
+.seg button{flex:1;min-height:40px;border:none;background:transparent;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--paper);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.act-field{display:none;margin-bottom:8px}
+.act-field.show{display:block}
+.act-field input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:11px;padding:0 12px;font-size:16px;outline:none;background:var(--block-2)}
+.input-row{display:flex;gap:8px;align-items:flex-end}
+.input-row input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;font-size:16px;outline:none}
+.send{width:46px;height:46px;flex:0 0 auto;border:none;border-radius:12px;background:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hint-chip{display:inline-flex;align-items:center;gap:5px;margin:2px 0 8px;font-size:12px;color:var(--muted);background:var(--block-2);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:34px}
+/* records */
+.rec-card{border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.rec-top{display:flex;gap:11px;align-items:center}
+.rec-thumb{width:66px;height:66px;border-radius:11px;flex:0 0 auto}
+.rec-info{flex:1;min-width:0}
+.rec-info h4{font-size:15px;margin-bottom:4px}
+.rec-info .meta-line{font-size:12px;color:var(--muted);line-height:1.6}
+.rec-actions{display:flex;gap:8px;margin-top:11px}
+.rec-actions .btn{flex:1}
+.status-tag{font-size:11px;padding:3px 8px;border-radius:8px;align-self:flex-start}
+.status-tag.paused{background:var(--block-2);color:var(--muted);border:1px solid var(--line)}
+.status-tag.active{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.status-tag.ended{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+/* settings */
+.setting-row{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);gap:10px}
+.setting-row .lbl{flex:1;min-width:0;font-size:14.5px}
+.setting-row .val{font-size:13.5px;color:var(--muted)}
+.switch{width:50px;height:30px;border-radius:16px;background:var(--line);border:none;position:relative;cursor:pointer;flex:0 0 auto}
+.switch.on{background:var(--accent)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on::after{left:23px}
+.lang-seg{display:flex;background:var(--block-2);border-radius:10px;padding:3px;gap:3px}
+.lang-seg button{border:none;background:transparent;min-height:38px;padding:0 16px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.lang-seg button.on{background:var(--paper);color:var(--accent)}
+/* end */
+.end-hero{text-align:center;padding:24px 10px 8px}
+.end-sun{width:96px;height:96px;border-radius:50%;margin:0 auto 16px}
+.end-hero h3{font-size:20px;margin-bottom:6px}
+.end-hero p{font-size:13.5px;color:var(--muted)}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.fb-cell{border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.fb-cell b{display:block;font-size:14px;margin-bottom:3px}
+.fb-cell span{font-size:12px;color:var(--muted)}
+/* modal action sheet */
+.overlay{position:absolute;inset:0;background:rgba(20,24,32,.45);display:none;z-index:20}
+.overlay.show{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:20px 20px 0 0;padding:8px 18px 22px;transform:translateY(100%);transition:.25s}
+.overlay.show .sheet{transform:translateY(0)}
+.sheet h3{text-align:center;font-size:15px;padding:10px 0 6px}
+.sheet-item{min-height:52px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.sheet-item:active{color:var(--muted)}
+.sheet-cancel{margin-top:12px}
+/* toast */
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(12px);background:rgba(32,36,46,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:80%;text-align:center;z-index:30}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="statusbar">
+      <span>9:41</span>
+      <span class="sb-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="#20242e"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#20242e"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#20242e"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#20242e"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 2.5c2 0 3.9.8 5.3 2.1l1.4-1.5A9.4 9.4 0 0 0 8 .5 9.4 9.4 0 0 0 1.3 3.1l1.4 1.5A7.6 7.6 0 0 1 8 2.5z" fill="#20242e"/><path d="M8 6c1.1 0 2.1.4 2.9 1.2l1.4-1.5A6.3 6.3 0 0 0 8 4a6.3 6.3 0 0 0-4.3 1.7l1.4 1.5A4.2 4.2 0 0 1 8 6z" fill="#20242e"/><circle cx="8" cy="10" r="1.6" fill="#20242e"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13"><rect x="1" y="1" width="21" height="11" rx="3" fill="none" stroke="#20242e" stroke-width="1.4"/><rect x="3" y="3" width="15" height="7" rx="1.5" fill="#20242e"/><rect x="23.5" y="4" width="2" height="5" rx="1" fill="#20242e"/></svg>
+      </span>
+    </div>
+
+    <div class="screens">
+      <!-- View 1: Entry -->
+      <section class="view" id="view-entry">
+        <div class="app-header">
+          <h2 data-i18n="app_title">AI Companion</h2>
+          <button class="icon-btn" data-go="#settings" aria-label="Settings">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 10 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 10a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+        <div class="view-body">
+          <div class="hero-card">
+            <div class="ph avatar-lg">avatar</div>
+            <div class="meta">
+              <h3>Ruoxin</h3>
+              <div class="rel" data-i18n="entry_rel">Contact · together for 435 days</div>
+            </div>
+          </div>
+          <div class="entry-actions">
+            <button class="btn primary" data-go="#list" data-i18n="start_date">Start a date</button>
+            <div class="entry-row">
+              <button class="btn ghost" data-go="#records" data-i18n="date_records">Date records</button>
+              <button class="btn line" data-go="#favorites" data-i18n="scene_favorites">Favorites</button>
+            </div>
+            <div class="entry-row">
+              <button class="btn ghost" data-go="#myscenes" data-i18n="my_scenes">My scenes</button>
+              <button class="btn line" data-go="#create" data-i18n="create_scene">Create a scene</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Scene discovery -->
+      <section class="view" id="view-list">
+        <div class="app-header">
+          <button class="icon-btn" data-go="#entry" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h2 data-i18n="discover">Discover scenes</h2>
+        </div>
+        <div class="view-body">
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6a7180" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+            <input type="text" data-i18n-ph="search_ph" placeholder="Search scenes, places, keywords" aria-label="Search">
+          </div>
+          <div class="chips" id="timeChips">
+            <button class="chip on" data-f="all" data-i18n="f_all">All</button>
+            <button class="chip" data-f="morning" data-i18n="f_morning">Morning</button>
+            <button class="chip" data-f="afternoon" data-i18n="f_afternoon">Afternoon</button>
+            <button class="chip" data-f="evening" data-i18n="f_evening">Evening</button>
+            <button class="chip" data-f="night" data-i18n="f_night">Night</button>
+          </div>
+          <div class="chips" id="lenChips">
+            <button class="chip on" data-f="any" data-i18n="len_any">Any length</button>
+            <button class="chip" data-f="short" data-i18n="len_short">Short 6–10 turns</button>
+            <button class="chip" data-f="long" data-i18n="len_long">Long 12+ turns</button>
+          </div>
+          <div class="section-label" data-i18n="recommended">Recommended scenes</div>
+          <div id="sceneList"></div>
+        </div>
+      </section>
+      <!-- View 3: Chat -->
+      <section class="view" id="view-chat">
+        <div class="chat-hud">
+          <button class="icon-btn" id="chatBack" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="name" id="chatTitle">Ruoxin</span>
+          <button class="icon-btn" id="moreBtn" aria-label="More">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#6a7180"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+          </button>
+        </div>
+        <div class="chat-scroll" id="chatScroll">
+          <div class="narration" id="chatNarration"></div>
+          <div class="bubble ai" id="chatOpening"></div>
+        </div>
+        <div class="composer">
+          <button class="hint-chip" id="hintChip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6a7180" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>
+            <span data-i18n="hint_line">Try typing only the line — I will guess the action</span>
+          </button>
+          <div class="seg" id="seg">
+            <button class="on" data-mode="say" data-i18n="say">Line</button>
+            <button data-mode="both" data-i18n="say_action">Line + action</button>
+          </div>
+          <div class="act-field" id="actField">
+            <input type="text" id="actInput" data-i18n-ph="action_ph" placeholder="Action (optional, e.g. gently take his arm)" aria-label="Action">
+          </div>
+          <div class="input-row">
+            <input type="text" id="msgInput" data-i18n-ph="message_ph" placeholder="Type a line…" aria-label="Message">
+            <button class="send" id="sendBtn" aria-label="Send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Date records -->
+      <section class="view" id="view-records">
+        <div class="app-header">
+          <button class="icon-btn" data-go="#entry" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h2 data-i18n="date_records">Date records</h2>
+        </div>
+        <div class="view-body" id="recordList"></div>
+      </section>
+      <!-- View 5: End -->
+      <section class="view" id="view-end">
+        <div class="app-header"><h2 data-i18n="end_title">Date ended</h2></div>
+        <div class="view-body">
+          <div class="end-hero">
+            <div class="ph end-sun">sunset</div>
+            <h3 data-i18n="end_heading">Night falls and the date ends naturally</h3>
+            <p data-i18n="saved">Progress saved automatically</p>
+          </div>
+          <div class="feedback-grid">
+            <div class="fb-cell"><b data-i18n="cell_pace">Pace</b><span data-i18n="cell_pace_v">12 turns, well-timed</span></div>
+            <div class="fb-cell"><b data-i18n="cell_voice">Voice</b><span data-i18n="cell_voice_v">4 clips, smooth flow</span></div>
+            <div class="fb-cell"><b data-i18n="cell_imm">Immersion</b><span data-i18n="cell_imm_v">No interruptions</span></div>
+            <div class="fb-cell"><b data-i18n="cell_prog">Progress</b><span data-i18n="cell_prog_v">Saved automatically</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn primary" data-go="#records" data-i18n="view_records">View records</button>
+            <button class="btn ghost" data-go="#list" data-i18n="another">Plan another date</button>
+            <button class="btn line" data-go="#entry" data-i18n="home">Back to home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 6: Favorites -->
+      <section class="view" id="view-favorites">
+        <div class="app-header">
+          <button class="icon-btn" data-go="#entry" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h2 data-i18n="scene_favorites">Favorites</h2>
+        </div>
+        <div class="view-body">
+          <div class="section-label" data-i18n="saved_scenes">Saved scenes</div>
+          <div id="favList"></div>
+          <div class="empty-state" id="favEmpty" data-i18n="fav_empty">No saved scenes yet</div>
+          <button class="btn ghost" style="margin-top:10px" data-go="#list" data-i18n="go_discover">Discover scenes</button>
+        </div>
+      </section>
+
+      <!-- View 7: My scenes -->
+      <section class="view" id="view-myscenes">
+        <div class="app-header">
+          <button class="icon-btn" data-go="#entry" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h2 data-i18n="my_scenes">My scenes</h2>
+        </div>
+        <div class="view-body">
+          <div id="mySceneList"></div>
+          <div class="empty-state" id="myEmpty" data-i18n="my_empty">You have not created a scene yet</div>
+          <button class="btn ghost" style="margin-top:10px" data-go="#create" data-i18n="go_create">Create a scene</button>
+        </div>
+      </section>
+
+      <!-- View 8: Create scene -->
+      <section class="view" id="view-create">
+        <div class="app-header">
+          <button class="icon-btn" data-go="#entry" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h2 data-i18n="create_scene">Create a scene</h2>
+        </div>
+        <div class="view-body">
+          <div class="field">
+            <label data-i18n="scene_name">Scene name</label>
+            <input type="text" id="createName" data-i18n-ph="name_ph" placeholder="Give your scene a name">
+          </div>
+          <div class="field">
+            <label data-i18n="time">Time</label>
+            <div class="c-chips" id="createTime">
+              <button class="c-chip" data-f="morning" data-i18n="f_morning">Morning</button>
+              <button class="c-chip on" data-f="afternoon" data-i18n="f_afternoon">Afternoon</button>
+              <button class="c-chip" data-f="evening" data-i18n="f_evening">Evening</button>
+              <button class="c-chip" data-f="night" data-i18n="f_night">Night</button>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="background">Background</label>
+            <div class="bg-grid" id="bgGrid"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="rounds">Number of turns</label>
+            <div class="c-chips" id="createRounds">
+              <button class="c-chip on" data-f="8" data-i18n="r8">About 8 turns</button>
+              <button class="c-chip" data-f="10" data-i18n="r10">About 10 turns</button>
+              <button class="c-chip" data-f="12" data-i18n="r12">About 12 turns</button>
+            </div>
+          </div>
+          <button class="btn primary" id="createBtn" data-i18n="create_btn">Create scene</button>
+        </div>
+      </section>
+
+      <!-- View 9: Settings -->
+      <section class="view" id="view-settings">
+        <div class="app-header">
+          <button class="icon-btn" data-go="#entry" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20242e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h2 data-i18n="settings">Settings</h2>
+        </div>
+        <div class="view-body">
+          <div class="setting-row">
+            <span class="lbl" data-i18n="set_language">Text language</span>
+            <span class="lang-seg" id="langSeg">
+              <button data-l="en" class="on">EN</button>
+              <button data-l="zh">中</button>
+            </span>
+          </div>
+          <div class="setting-row" data-toast="">
+            <span class="lbl" data-i18n="set_voice_lang">Voice language</span>
+            <span class="val" id="setVoiceLang">English</span>
+          </div>
+          <div class="setting-row" data-toast="">
+            <span class="lbl" data-i18n="set_chat_mode">Chat mode</span>
+            <span class="val" id="setChatMode" data-i18n="mode_action">Action description</span>
+          </div>
+          <div class="setting-row" data-toast="">
+            <span class="lbl" data-i18n="set_relation">Relationship</span>
+            <span class="val" id="setRelation" data-i18n="rel_boyfriend">Boyfriend</span>
+          </div>
+          <div class="setting-row" data-toast="">
+            <span class="lbl" data-i18n="set_voice_freq">Voice message frequency</span>
+            <span class="val" id="setVoiceFreq" data-i18n="freq_low">Low</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+    <div id="toast"></div>
+  </div>
+</div>
+<script>
+(function(){
+  /* ---------- i18n dictionary ---------- */
+  var I18N = {
+    en:{
+      app_title:"AI Companion", entry_rel:"Contact · together for 435 days",
+      start_date:"Start a date", date_records:"Date records", scene_favorites:"Favorites",
+      my_scenes:"My scenes", create_scene:"Create a scene", discover:"Discover scenes",
+      search_ph:"Search scenes, places, keywords",
+      f_all:"All", f_morning:"Morning", f_afternoon:"Afternoon", f_evening:"Evening", f_night:"Night",
+      len_any:"Any length", len_short:"Short 6–10 turns", len_long:"Long 12+ turns", recommended:"Recommended scenes",
+      hint_line:"Try typing only the line — I will guess the action", say:"Line", say_action:"Line + action",
+      action_ph:"Action (optional, e.g. gently take his arm)", message_ph:"Type a line…",
+      end_title:"Date ended", end_heading:"Night falls and the date ends naturally", saved:"Progress saved automatically",
+      cell_pace:"Pace", cell_pace_v:"12 turns, well-timed", cell_voice:"Voice", cell_voice_v:"4 clips, smooth flow",
+      cell_imm:"Immersion", cell_imm_v:"No interruptions", cell_prog:"Progress", cell_prog_v:"Saved automatically",
+      view_records:"View records", another:"Plan another date", home:"Back to home",
+      saved_scenes:"Saved scenes", fav_empty:"No saved scenes yet", go_discover:"Discover scenes",
+      my_empty:"You have not created a scene yet", go_create:"Create a scene",
+      scene_name:"Scene name", name_ph:"Give your scene a name", time:"Time", background:"Background",
+      rounds:"Number of turns", r8:"About 8 turns", r10:"About 10 turns", r12:"About 12 turns", create_btn:"Create scene",
+      settings:"Settings", set_language:"Text language", set_voice_lang:"Voice language",
+      set_chat_mode:"Chat mode", mode_action:"Action description", set_relation:"Relationship",
+      rel_boyfriend:"Boyfriend", set_voice_freq:"Voice message frequency", freq_low:"Low",
+      continue:"Continue", play_again:"Play again", review:"Review",
+      st_active:"In progress", st_paused:"Paused", st_ended:"Ended",
+      theme:"Theme ID", progress:"Progress", voice:"Voice",
+      sheet_transcript:"Full transcript", sheet_pacing:"Date progress", sheet_pause:"Pause date",
+      sheet_end:"End date", cancel:"Cancel", turns:"turns", created:"Scene created", typing_label:"typing"
+    },
+    zh:{
+      app_title:"AI 伴侣", entry_rel:"联系人 · 已陪伴 435 天",
+      start_date:"开始约会", date_records:"约会记录", scene_favorites:"场景收藏",
+      my_scenes:"我的场景", create_scene:"创造场景", discover:"场景发现",
+      search_ph:"搜索场景、地点、关键词",
+      f_all:"全部", f_morning:"清晨", f_afternoon:"午后", f_evening:"傍晚", f_night:"夜晚",
+      len_any:"任意长度", len_short:"短约 6–10 回合", len_long:"长约 12+ 回合", recommended:"推荐场景",
+      hint_line:"试试只输入台词，动作我来猜", say:"话语", say_action:"话语＋动作",
+      action_ph:"动作（可选，如：轻轻挽住他的手臂）", message_ph:"输入台词…",
+      end_title:"约会结束", end_heading:"夜色渐深，约会自然结束", saved:"进度已自动保存",
+      cell_pace:"节奏", cell_pace_v:"12 回合，时长适中", cell_voice:"语音", cell_voice_v:"4 条，对话流畅",
+      cell_imm:"沉浸", cell_imm_v:"无打断，场景连贯", cell_prog:"进度", cell_prog_v:"已自动保存",
+      view_records:"查看记录", another:"再约一场", home:"返回入口",
+      saved_scenes:"已收藏场景", fav_empty:"还没有收藏场景", go_discover:"去发现场景",
+      my_empty:"你还没有创造场景", go_create:"创造场景",
+      scene_name:"场景名称", name_ph:"给你的场景起个名字", time:"时间", background:"背景",
+      rounds:"回合数", r8:"约 8 回合", r10:"约 10 回合", r12:"约 12 回合", create_btn:"创建场景",
+      settings:"设置", set_language:"文字语言", set_voice_lang:"语音语言",
+      set_chat_mode:"聊天模式", mode_action:"动作描写", set_relation:"关系",
+      rel_boyfriend:"男友", set_voice_freq:"语音消息频率", freq_low:"低频",
+      continue:"继续", play_again:"再玩一次", review:"回顾",
+      st_active:"进行中", st_paused:"已暂停", st_ended:"已结束",
+      theme:"主题 ID", progress:"当前进度", voice:"语音",
+      sheet_transcript:"完整对话与叙述", sheet_pacing:"约会进度", sheet_pause:"暂停约会",
+      sheet_end:"结束约会", cancel:"取消", turns:"回合", created:"场景已创建", typing_label:"正在输入"
+    }
+  };
+
+  /* ---------- backgrounds ---------- */
+  var BGS = [
+    {id:"riverside", en:"Riverside", zh:"江边"},
+    {id:"cafe", en:"Cafe", zh:"咖啡馆"},
+    {id:"rainy", en:"Rainy street", zh:"雨夜街道"},
+    {id:"rooftop", en:"Rooftop", zh:"屋顶"},
+    {id:"seaside", en:"Seaside", zh:"海边"},
+    {id:"bookshop", en:"Bookshop", zh:"书店"}
+  ];
+
+  /* ---------- scenes (data-driven) ---------- */
+  function S(id,time,len,rounds,bg,en,zh){return {id:id,time:time,len:len,rounds:rounds,bg:bg,en:en,zh:zh};}
+  var SCENES = [
+    S("riverside","evening","long",12,"riverside",
+      {name:"Riverside walk at sunset", loc:"Riverside promenade",
+       narration:"The river wind carries a faint coolness, and the sky turns soft amber as the sun sinks low. Lamps along the bank begin to glow one by one, and the path is quiet except for distant footsteps.",
+       opening:"Shall we walk this way? I remember you said you wanted to see the sunset."},
+      {name:"江边黄昏散步", loc:"江边步道",
+       narration:"江边的晚风带着一丝凉意，夕阳低垂，天空被染成柔和的琥珀色。岸边的路灯一盏盏亮起，步道安静，只听得见远处的脚步声。",
+       opening:"今天走这边好不好？我记得你说过想看日落。"}),
+    S("cafe","afternoon","short",8,"cafe",
+      {name:"Weekend cafe", loc:"Corner coffee shop",
+       narration:"Warm light filters through the cafe window, and the air smells of fresh coffee and toasted bread. Soft music plays in the background while two cups sit gently steaming on the table.",
+       opening:"I ordered your usual. Take your time, there is no rush today."},
+      {name:"周末咖啡馆", loc:"街角咖啡馆",
+       narration:"暖光透过咖啡馆的窗洒进来，空气里是现磨咖啡和烤面包的香气。背景放着轻柔的音乐，桌上两杯饮品正冒着热气。",
+       opening:"我点了你常喝的，慢慢来，今天不赶时间。"}),
+    S("rainy","night","short",10,"rainy",
+      {name:"Sharing one umbrella on a rainy night", loc:"Old street in the rain",
+       narration:"Rain falls steadily on the umbrella above you, and the wet pavement reflects the neon signs in blurred colours. The street is calm, lit by warm pools of light from shop windows.",
+       opening:"Come a little closer, or your shoulder will get wet. Let us take it slowly."},
+      {name:"雨夜同撑一把伞", loc:"雨中老街",
+       narration:"雨水落在头顶的伞上，湿漉漉的路面映出霓虹模糊的色彩。街道安静，店铺橱窗透出一团团暖黄的光。",
+       opening:"靠近一点，不然你肩膀会淋湿，我们慢慢走。"}),
+    S("store","morning","short",8,"cafe",
+      {name:"Morning convenience store", loc:"24-hour convenience store",
+       narration:"The morning is still pale and quiet, and the convenience store hums with bright fluorescent light. Chilled drinks line the shelves and freshly steamed buns sit warm by the counter.",
+       opening:"Good morning. What do you feel like having today? My treat."},
+      {name:"清晨便利店", loc:"24 小时便利店",
+       narration:"清晨的天色还淡，便利店亮着灯，安静得只听见冰柜低鸣。货架上摆着冷饮，柜台边是温热的包子。",
+       opening:"早，今天想吃点什么？我请你。"}),
+    S("rooftop","night","long",12,"rooftop",
+      {name:"Stargazing on the rooftop", loc:"City rooftop",
+       narration:"Above the rooftops the sky is wide and clear, scattered with faint stars, while the city lights spread out below. A gentle breeze moves through the air and the night feels open and still.",
+       opening:"Look, you can see more stars up here than from the street. Which one do you think is brightest?"},
+      {name:"屋顶看星星", loc:"城市屋顶",
+       narration:"屋顶上方的天空开阔而清澈，点缀着稀疏的星，脚下是铺开的城市灯火。微风拂过，夜晚空旷而安静。",
+       opening:"你看，这里比街上能看到更多星星，你觉得哪颗最亮？"}),
+    S("bookshop","afternoon","short",10,"bookshop",
+      {name:"Late afternoon in the bookshop", loc:"Independent bookshop",
+       narration:"The bookshop is warm and hushed, with tall wooden shelves and soft light falling across the covers. The scent of paper and wood fills the narrow aisles as a clock ticks quietly nearby.",
+       opening:"I found a corner over there. Want to pick something and read together for a while?"},
+      {name:"午后书店", loc:"独立书店",
+       narration:"书店温暖而安静，木质书架高高立着，柔和的光落在封面上。窄窄的过道里有纸张和木头的气味，旁边的钟轻轻走着。",
+       opening:"那边有个角落，要不要挑本书，一起看一会儿？"}),
+    S("jog","morning","long",12,"seaside",
+      {name:"Dawn seaside jog", loc:"Seaside path",
+       narration:"Dawn breaks pale over the sea, and the breeze carries a fresh salty scent. The shoreline is almost empty, with gentle waves rolling in and the first light glinting on the water.",
+       opening:"The air is great this early. Let us keep a steady pace, and we can walk if you get tired."},
+      {name:"清晨海边慢跑", loc:"海边步道",
+       narration:"黎明在海面上泛白，海风带着清新的咸味。海岸几乎没有人，海浪轻轻涌来，第一道晨光在水面上闪烁。",
+       opening:"一大早空气真好，我们保持匀速，累了就换成走。"}),
+    S("market","evening","short",10,"rainy",
+      {name:"Evening food market", loc:"Night market",
+       narration:"The evening market is lively and bright, with stalls sending up curls of steam and the smell of grilled food in the air. Warm lanterns hang overhead and voices mingle in every direction.",
+       opening:"There is so much here. Point at whatever looks good and we will try it together."},
+      {name:"傍晚夜市", loc:"夜市",
+       narration:"傍晚的夜市热闹明亮，摊位冒着热气，空气里是烤食物的香气。头顶挂着暖灯笼，四周人声交错。",
+       opening:"这里好吃的太多了，看到哪个想吃就指给我，我们一起尝。"})
+  ];
+
+  /* ---------- records ---------- */
+  var RECORDS = [
+    {scene:"riverside", status:"active", progress:7, theme:"T-0435"},
+    {scene:"cafe", status:"paused", progress:3, theme:"T-0431"},
+    {scene:"rainy", status:"ended", progress:10, theme:"T-0428"},
+    {scene:"store", status:"ended", progress:8, theme:"T-0420"}
+  ];
+
+  /* ---------- canned replies ---------- */
+  var REPLIES = {
+    en:["Mm, I will remember that. Time seems to move faster when I am with you.",
+        "I am glad you said that. Let us walk a little further.",
+        "Okay, it is your call. Having you beside me makes me feel at ease.",
+        "I think so too. When the sun sets, I will watch it with you.",
+        "Thanks for telling me. I have been listening carefully."],
+    zh:["嗯，我记住了。和你在一起的时候，时间过得特别快。",
+        "你这么说我很开心，我们再往前走一点吧。",
+        "好，听你的。有你在旁边，我觉得很安心。",
+        "我也是这么想的，等日落的时候，我陪你一起看。",
+        "谢谢你告诉我这些，我都有认真在听。"]
+  };
+
+  /* ---------- state ---------- */
+  var lang = localStorage.getItem("proto_lang") || "en";
+  var filterTime = "all", filterLen = "any";
+  var currentScene = null, chatReturn = "#list";
+  var favs = ["store","rooftop"], myScenes = [], replyIndex = 0;
+  var selectedBg = "cafe", selectedCreateTime = "afternoon", selectedRounds = "8";
+
+  /* ---------- helpers ---------- */
+  function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+  function L(o){ return o[lang] || o.en; }
+  function sceneById(id){ for(var i=0;i<SCENES.length;i++){ if(SCENES[i].id===id) return SCENES[i]; }
+    for(var j=0;j<myScenes.length;j++){ if(myScenes[j].id===id) return myScenes[j]; } return null; }
+  function el(id){ return document.getElementById(id); }
+  var views = document.querySelectorAll(".view"), toastEl = el("toast"), toastTimer=null;
+  function showToast(m){ toastEl.textContent=m; toastEl.classList.add("show"); clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); },1800); }
+  function vid(h){ return "view-"+h.slice(1); }
+  function go(h){
+    views.forEach(function(v){ v.classList.toggle("active", v.id===vid(h)); });
+    if(location.hash!==h){ location.hash=h; }
+    var b = document.querySelector("#"+vid(h)+" .view-body, #"+vid(h)+" .chat-scroll");
+    if(b){ b.scrollTop=0; }
+  }
+  document.addEventListener("click", function(e){
+    var x = e.target.closest("[data-go],[data-toast]");
+    if(!x) return;
+    if(x.dataset.go){ go(x.dataset.go); } else if(x.dataset.toast){ showToast(x.dataset.toast); }
+  });
+
+  /* ---------- static i18n ---------- */
+  function applyI18n(){
+    document.documentElement.lang = lang==="zh"?"zh-CN":"en";
+    document.querySelectorAll("[data-i18n]").forEach(function(n){ n.textContent=t(n.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(n){ n.placeholder=t(n.dataset.i18nPh); });
+    el("langSeg").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.l===lang); });
+  }
+
+  /* ---------- scene list ---------- */
+  function renderSceneList(){
+    var box = el("sceneList"); box.innerHTML="";
+    SCENES.filter(function(s){
+      var okT = filterTime==="all" || s.time===filterTime;
+      var okL = filterLen==="any" || s.len===filterLen;
+      return okT && okL;
+    }).forEach(function(s){
+      var d = L(s);
+      var card = document.createElement("div"); card.className="scene-card";
+      card.innerHTML = '<div class="ph scene-thumb">img</div><div class="scene-info"><h4>'+d.name+'</h4>'+
+        '<div class="scene-meta"><span class="pill">'+t("f_"+s.time)+'</span>'+
+        '<span class="pill">'+s.rounds+' '+t("turns")+'</span></div></div>';
+      card.addEventListener("click", function(){ openChat(s,"#list"); });
+      box.appendChild(card);
+    });
+  }
+  function bindFilter(boxId, cb){
+    el(boxId).addEventListener("click", function(e){
+      var c = e.target.closest(".chip"); if(!c) return;
+      el(boxId).querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+      c.classList.add("on"); cb(c.dataset.f); renderSceneList();
+    });
+  }
+  bindFilter("timeChips", function(f){ filterTime=f; });
+  bindFilter("lenChips", function(f){ filterLen=f; });
+
+  /* ---------- records ---------- */
+  function renderRecords(){
+    var box = el("recordList"); box.innerHTML="";
+    RECORDS.forEach(function(r){
+      var s = sceneById(r.scene), d = L(s);
+      var card = document.createElement("div"); card.className="rec-card";
+      var stKey = r.status==="active"?"st_active":(r.status==="paused"?"st_paused":"st_ended");
+      card.innerHTML = '<div class="rec-top"><div class="ph rec-thumb">img</div>'+
+        '<div class="rec-info"><h4>'+d.name+'</h4><div class="meta-line">'+d.loc+'</div>'+
+        '<div class="meta-line">'+t("theme")+': '+r.theme+' · '+t("progress")+': '+r.progress+' / '+s.rounds+' '+t("turns")+'</div></div>'+
+        '<span class="status-tag '+r.status+'">'+t(stKey)+'</span></div>';
+      var actions = document.createElement("div"); actions.className="rec-actions";
+      if(r.status!=="ended"){
+        var cont = document.createElement("button"); cont.className="btn primary sm"; cont.textContent=t("continue");
+        cont.addEventListener("click", function(){ openChat(s,"#records"); }); actions.appendChild(cont);
+      }
+      var again = document.createElement("button"); again.className="btn ghost sm"; again.textContent=t("play_again");
+      again.addEventListener("click", function(){ openChat(s,"#records"); });
+      var rev = document.createElement("button"); rev.className="btn line sm"; rev.textContent=t("review");
+      rev.addEventListener("click", function(){ openSheet(transcriptSheet(s)); });
+      actions.appendChild(again); actions.appendChild(rev); card.appendChild(actions); box.appendChild(card);
+    });
+  }
+
+  /* ---------- favorites ---------- */
+  function renderFavs(){
+    var box = el("favList"); box.innerHTML="";
+    el("favEmpty").style.display = favs.length ? "none":"block";
+    favs.forEach(function(id){
+      var s = sceneById(id), d = L(s);
+      var card = document.createElement("div"); card.className="scene-card";
+      card.innerHTML='<div class="ph scene-thumb">img</div><div class="scene-info"><h4>'+d.name+'</h4>'+
+        '<div class="scene-meta"><span class="pill">'+t("f_"+s.time)+'</span>'+
+        '<span class="pill">'+s.rounds+' '+t("turns")+'</span></div></div>';
+      var rm = document.createElement("button"); rm.className="icon-btn remove-btn";
+      rm.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="#262a32"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
+      rm.addEventListener("click", function(){ favs=favs.filter(function(x){return x!==id;}); renderFavs(); });
+      card.addEventListener("click", function(){ openChat(s,"#favorites"); });
+      card.appendChild(rm); box.appendChild(card);
+    });
+  }
+
+  /* ---------- my scenes ---------- */
+  function renderMyScenes(){
+    var box = el("mySceneList"); box.innerHTML="";
+    el("myEmpty").style.display = myScenes.length ? "none":"block";
+    myScenes.forEach(function(s){
+      var d=L(s);
+      var card=document.createElement("div"); card.className="scene-card";
+      card.innerHTML='<div class="ph scene-thumb">img</div><div class="scene-info"><h4>'+d.name+'</h4>'+
+        '<div class="scene-meta"><span class="pill">'+t("f_"+s.time)+'</span>'+
+        '<span class="pill">'+s.rounds+' '+t("turns")+'</span></div></div>';
+      card.addEventListener("click", function(){ openChat(s,"#myscenes"); }); box.appendChild(card);
+    });
+  }
+
+  /* ---------- background grid ---------- */
+  function renderBgGrid(){
+    var box=el("bgGrid"); box.innerHTML="";
+    BGS.forEach(function(b){
+      var o=document.createElement("div"); o.className="bg-opt"+(b.id===selectedBg?" on":"");
+      o.innerHTML='<div class="ph">'+(b[lang]||b.en)+'</div>';
+      o.addEventListener("click", function(){ selectedBg=b.id; renderBgGrid(); });
+      box.appendChild(o);
+    });
+  }
+  function bindCreateChips(boxId, cb){
+    el(boxId).addEventListener("click", function(e){
+      var c=e.target.closest(".c-chip"); if(!c) return;
+      el(boxId).querySelectorAll(".c-chip").forEach(function(x){x.classList.remove("on");});
+      c.classList.add("on"); cb(c.dataset.f);
+    });
+  }
+  bindCreateChips("createTime", function(f){ selectedCreateTime=f; });
+  bindCreateChips("createRounds", function(f){ selectedRounds=f; });
+
+  /* ---------- chat ---------- */
+  var voiceSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#262a32" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+  function addVoice(bubble){
+    var b=document.createElement("button"); b.className="voice-inline";
+    b.innerHTML=voiceSvg+t("voice")+' 0:06';
+    b.addEventListener("click", function(ev){ ev.stopPropagation(); showToast(t("voice")+" (demo)"); });
+    bubble.appendChild(b);
+  }
+  function openChat(scene, ret){
+    currentScene=scene; chatReturn=ret||"#list"; replyIndex=0;
+    var d=L(scene);
+    el("chatTitle").textContent="Ruoxin · "+d.name;
+    el("chatNarration").textContent=d.narration;
+    var open=el("chatOpening"); open.innerHTML=""; open.textContent=d.opening; addVoice(open);
+    var sc=el("chatScroll");
+    while(sc.children.length>2){ sc.removeChild(sc.lastChild); }
+    go("#chat"); sc.scrollTop=0;
+  }
+  el("chatBack").addEventListener("click", function(){ go(chatReturn); });
+
+  function addUserBubble(text, act){
+    var d=document.createElement("div"); d.className="bubble me"; d.textContent=text;
+    if(act){ var s=document.createElement("span"); s.className="act-line"; s.textContent=act; d.appendChild(s); }
+    el("chatScroll").appendChild(d); scrollBottom();
+  }
+  function scrollBottom(){ var sc=el("chatScroll"); sc.scrollTop=sc.scrollHeight; }
+  function addTyping(){
+    var ty=document.createElement("div"); ty.className="typing"; ty.id="typingNow";
+    ty.innerHTML='<span class="td"></span><span class="td"></span><span class="td"></span>';
+    el("chatScroll").appendChild(ty); scrollBottom();
+  }
+  function streamReply(text){
+    var ai=document.createElement("div"); ai.className="bubble ai"; el("chatScroll").appendChild(ai);
+    var i=0;
+    var timer=setInterval(function(){
+      i++; ai.textContent=text.slice(0,i); scrollBottom();
+      if(i>=text.length){ clearInterval(timer); addVoice(ai); }
+    }, 28);
+  }
+  function send(){
+    var input=el("msgInput"), v=input.value.trim();
+    if(!v){ showToast(t("message_ph")); return; }
+    addUserBubble(v, el("actInput").value.trim());
+    input.value=""; el("actInput").value="";
+    var reply=REPLIES[lang][replyIndex%REPLIES[lang].length]; replyIndex++;
+    addTyping();
+    var delay=Math.min(1800, 450 + reply.length*22);
+    setTimeout(function(){
+      var ty=el("typingNow"); if(ty){ ty.remove(); }
+      streamReply(reply);
+    }, delay);
+  }
+  el("sendBtn").addEventListener("click", send);
+  el("msgInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ send(); } });
+  el("seg").addEventListener("click", function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    el("seg").querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); el("actField").classList.toggle("show", b.dataset.mode==="both");
+  });
+  el("hintChip").addEventListener("click", function(){ showToast(t("hint_line")); });
+
+  /* ---------- action sheet ---------- */
+  var overlay=el("overlay"), sheet=el("sheet");
+  function closeSheet(){ overlay.classList.remove("show"); }
+  function openSheet(build){ sheet.innerHTML=""; build(sheet); overlay.classList.add("show"); }
+  overlay.addEventListener("click", function(e){ if(e.target===overlay){ closeSheet(); } });
+  function sheetItem(parent, label, fn){
+    var d=document.createElement("div"); d.className="sheet-item"; d.textContent=label;
+    d.addEventListener("click", fn); parent.appendChild(d);
+  }
+  el("moreBtn").addEventListener("click", function(){
+    openSheet(function(box){
+      var h=document.createElement("h3"); h.textContent=L(currentScene).name; box.appendChild(h);
+      sheetItem(box, t("sheet_transcript"), function(){ closeSheet(); openSheet(transcriptSheet(currentScene)); });
+      sheetItem(box, t("sheet_pacing"), function(){ closeSheet();
+        showToast(t("progress")+": "+currentScene.rounds+" "+t("turns")); });
+      sheetItem(box, t("sheet_pause"), function(){ closeSheet(); showToast(t("saved")); go("#records"); });
+      sheetItem(box, t("sheet_end"), function(){ closeSheet(); go("#end"); });
+      var c=document.createElement("button"); c.className="btn ghost sheet-cancel"; c.textContent=t("cancel");
+      c.addEventListener("click", closeSheet); box.appendChild(c);
+    });
+  });
+  function transcriptSheet(s){
+    return function(box){
+      var h=document.createElement("h3"); h.textContent=t("sheet_transcript"); box.appendChild(h);
+      var nodes=el("chatScroll").querySelectorAll(".narration,.bubble");
+      nodes.forEach(function(n){
+        var d=document.createElement("div"); d.className="sheet-item";
+        d.textContent=n.textContent; box.appendChild(d);
+      });
+      var c=document.createElement("button"); c.className="btn ghost sheet-cancel"; c.textContent=t("cancel");
+      c.addEventListener("click", closeSheet); box.appendChild(c);
+    };
+  }
+
+  /* ---------- settings: language + cycling ---------- */
+  el("langSeg").addEventListener("click", function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    lang=b.dataset.l; localStorage.setItem("proto_lang", lang);
+    applyI18n(); renderAll();
+  });
+  var cycles = {
+    setVoiceLang:{en:["English","한국어","简体中文"], zh:["英语","韩语","简体中文"], i:0},
+    setChatMode:{en:["Realistic","Action description"], zh:["真实模式","动作描写"], i:1},
+    setRelation:{en:["Boyfriend","Friend","Partner"], zh:["男友","朋友","伴侣"], i:0},
+    setVoiceFreq:{en:["Off","Low","High"], zh:["不显示","低频","高频"], i:1}
+  };
+  Object.keys(cycles).forEach(function(id){
+    var row=el(id).parentNode;
+    row.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var c=cycles[id]; c.i=(c.i+1)%c[lang].length; el(id).textContent=c[lang][c.i];
+    });
+  });
+
+  /* ---------- create scene ---------- */
+  el("createBtn").addEventListener("click", function(){
+    var name=el("createName").value.trim();
+    if(!name){ showToast(t("scene_name")); return; }
+    var rounds=parseInt(selectedRounds,10);
+    var bgName = (BGS.filter(function(b){return b.id===selectedBg;})[0]||BGS[0]);
+    var generic = {
+      en:{name:name, loc:bgName.en,
+          narration:"The scene opens around you in a quiet, carefully lit setting ("+bgName.en+"), with small details in the surroundings that invite you to move at your own pace.",
+          opening:"I am glad we get to spend this time together. Where would you like to begin?"},
+      zh:{name:name, loc:bgName.zh,
+          narration:"场景在你身边安静展开，光线柔和（"+bgName.zh+"），周围有一些细小的细节，等你按自己的节奏进入。",
+          opening:"很高兴能和你一起度过这段时间，你想从哪里开始？"}
+    };
+    var newScene={id:"my_"+Date.now(), time:selectedCreateTime,
+      len: rounds>=12?"long":"short", rounds:rounds, bg:selectedBg, en:generic.en, zh:generic.zh};
+    myScenes.push(newScene);
+    el("createName").value="";
+    renderMyScenes(); go("#myscenes"); showToast(t("created"));
+  });
+
+  /* ---------- render all ---------- */
+  function renderAll(){
+    renderSceneList(); renderRecords(); renderFavs(); renderMyScenes(); renderBgGrid();
+    if(currentScene && el("view-chat").classList.contains("active")){ openChat(currentScene, chatReturn); }
+  }
+  applyI18n(); renderAll();
+  go(location.hash && document.getElementById(vid(location.hash)) ? location.hash : "#entry");
+  window.addEventListener("hashchange", function(){
+    var h=location.hash||"#entry"; if(document.getElementById(vid(h))){ go(h); }
+  });
+})();
+</script>
+</body>
+</html>
