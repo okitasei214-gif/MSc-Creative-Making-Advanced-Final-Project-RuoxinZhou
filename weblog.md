@@ -28,7 +28,7 @@ I decided to start from my own life. I'm very interested in AI companion apps, a
 
 At the same time, I found that there are many different kinds of AI companion apps on the market, and I gained a systematic understanding of them. Through research I learned that they can be classified into: single-companion, character-platform, romance-oriented, voice/multimodal, life-partner, elderly-care, human-digital-twin, big-tech feature, underlying-model, and safety-compliance. The BIMOBIMO I use is a character-platform-oriented app, where users can create fan characters and chat freely with the various characters in it.
 
-![902d49bbd12cc906b084b97467701928](https://git.arts.ac.uk/user-attachments/assets/72205146-63fb-4aa9-b859-960216725a2a)
+![902d49bbd12cc906b084b97467701928](assets/72205146-63fb-4aa9-b859-960216725a2a.jpg)
 
 *Figure 1: A summary of 102 AI companion apps in 2026, divided into 10 categories. Source: https://xhslink.cn/o/6I9q6atBN1H*
 
@@ -40,13 +40,13 @@ I searched online for posts shared by other BIMOBIMO users to see what they were
 
 This Red Note post shows BIMOBIMO users sharing their experiences and expressing a strong desire for their AI companions to have a stronger sense of "aliveness" and feel more human-like.
 
-![4f2fce0244e933cec99ac12ba7b62174](https://git.arts.ac.uk/user-attachments/assets/210e848d-b689-4c3b-b32b-0b5c008d4b31)
+![4f2fce0244e933cec99ac12ba7b62174](assets/210e848d-b689-4c3b-b32b-0b5c008d4b31.jpg)
 
 *Figure 2: This screenshot shows a post titled "BIMOBIMO aliveness", with 1,407 likes, 592 saves and 5 comments. Source: https://www.xiaohongshu.com/discovery/item/695727b0000000001e006684?source=webshare&xhsshare=pc_web&xsec_token=ABob0EVzTVVo7xHfiLu1qit_qMzA6-xKv7gZzDBUyMdMw=&xsec_source=pc_share*
 
 This post captures users actively exploring how to optimise BIMOBIMO as a functional tool, sharing tips on how to train the system to make their own AI companion more efficient or usable.
 
-![41fbcb3e384f60eaf041e3565003adad](https://git.arts.ac.uk/user-attachments/assets/f1df187b-9aee-42a0-b2fb-22b9424595af)
+![41fbcb3e384f60eaf041e3565003adad](assets/f1df187b-9aee-42a0-b2fb-22b9424595af.jpg)
 
 *Figure 3: This screenshot shows a post titled "Personal ways to prevent BIMOBIMO from losing its memory", with 565 likes, 260 saves and 7 comments. Source: https://www.xiaohongshu.com/discovery/item/69cc7d17000000001f005aa2?source=webshare&xhsshare=pc_web&xsec_token=ABiVJQVL8J-v0yX0X8IEcRP0JsxyDN4f7J804kgykPjJg=&xsec_source=pc_share*
 
@@ -74,7 +74,7 @@ Over the summer, I kept reading public discussions on Rednotes (Xiaohongshu), X 
 
 Link to the coding workbook:https://git.arts.ac.uk/r-zhou0220252/MSc-Creative-Making-Advanced-Final-Project-RuoxinZhou/blob/main/research-data/forum-post-coding.xlsx  
 
-<img width="2161" height="890" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/18dae297-6538-479d-8b18-414dcdbd3793" />
+<img width="2161" height="890" alt="image" src="assets/18dae297-6538-479d-8b18-414dcdbd3793.png" />
 
 *Figure 4: Partial screenshot of the coding workbook*
 
@@ -108,8 +108,8 @@ App usage flow:
 10. **Date end/success page:** a three-star animation plus "Success" plus "Heartbeat points are 100".
 11. **Date records:** status labels (paused / success), progress (such as 23/30, 6/6), and heartbeat points; you can continue, play again or review.
 
-![96bcdf5ddd4a1d2c8283eb60d46641ba](https://git.arts.ac.uk/user-attachments/assets/053dddde-979d-447a-94ca-7c7db21805e6)
-![97a54c2408b209859e65d32f8b7dd105](https://git.arts.ac.uk/user-attachments/assets/5b408ceb-fbea-4734-9bff-c0d08e389c4f)
+![96bcdf5ddd4a1d2c8283eb60d46641ba](assets/053dddde-979d-447a-94ca-7c7db21805e6.jpg)
+![97a54c2408b209859e65d32f8b7dd105](assets/5b408ceb-fbea-4734-9bff-c0d08e389c4f.jpg)
 *Image: Screenshots of some of the original BIMOBIMO features*
 
 ---
@@ -157,7 +157,7 @@ I myself am a long-term paying user of AI companion apps. Combined with the abov
 3. **Tap-to-Accelerate vs. Voice Conflict:** Tapping the screen speeds up sequential text display, but the same gesture immediately cuts off ongoing voice playback.
 4. **Date Polaroid Generation Flow:** Requires photo-album permission to select a user image (denying permission shows a "no permission" state and disables the button).
 5. **External Sharing & Currency Loop:** Sharing the souvenir card to TikTok or Instagram rewards 6 free in-app tokens ("acorns", once per day), alongside a direct download option.
-![8399c15c2dddcd2e2a2abff6a304d807](https://git.arts.ac.uk/user-attachments/assets/b534ab9e-49a8-4804-a911-6cdc4fcf42fe)
+![8399c15c2dddcd2e2a2abff6a304d807](assets/b534ab9e-49a8-4804-a911-6cdc4fcf42fe.jpg)
 *Image: Screenshots of external sharing
 ---
 
@@ -192,7 +192,7 @@ I then threw myself into the literature reading phase. My research path was also
 
 I did two weeks of intensive reading, mapping each source onto the pain points I had previously found, while keeping the chain the project holds to: coded pain points → theoretical construction → design propositions.
 
-<img width="1209" height="1083" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/7acbf936-5bd4-489a-929b-bd7e25616d83" />
+<img width="1209" height="1083" alt="image" src="assets/7acbf936-5bd4-489a-929b-bd7e25616d83.png" />
 
 *Image: Some of the literature I read*
 
@@ -229,11 +229,11 @@ I booked two heavy users of AI companion apps for interviews this weekend, and t
 
 Combining the design propositions arrived at earlier, I carried out low-fidelity coding.
 
-<img width="784" height="1128" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/0e712042-8b91-44bd-8809-057baec98055" />
+<img width="784" height="1128" alt="image" src="assets/0e712042-8b91-44bd-8809-057baec98055.png" />
 
 *Image: Low-fi v2*
 
-<img width="792" height="1134" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/2795d5a7-5852-4fac-b14a-3bbaf73649c4" />
+<img width="792" height="1134" alt="image" src="assets/2795d5a7-5852-4fac-b14a-3bbaf73649c4.png" />
 
 *Image: Low-fi v3*
 
@@ -243,27 +243,27 @@ During coding, I made sure the interface navigation had no problems and there we
 
 I built the main pages of the probe — home, discover, date chat, records, scenes and settings — plus the navigation and language data. Seeing the low-fi information architecture actually become clickable screens was a good moment.
 
-<img width="820" height="1116" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/2161a026-516e-47e6-80c1-97b4e76c08ce" />
+<img width="820" height="1116" alt="image" src="assets/2161a026-516e-47e6-80c1-97b4e76c08ce.png" />
 
 *Image: The main interface of low-fi v4*
 
 This is the version I'd actually put in front of P1 and P2. In this version I added a settings function. Because the user base of AI companion apps is quite broad, I added two functions where users can switch the interface language and the language of the voice messages sent by the AI. Next, I added a chat mode switch, which can be action-description mode or dialogue-only mode. Users can also switch the relationship here, which can be friend or partner. In addition, there are date records, an entry for users to set up their own date scenes, and an entry for favouriting date scenes.
 
-<img width="847" height="1135" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/e1458a29-1c52-4d25-a4d2-009598020191" />
+<img width="847" height="1135" alt="image" src="assets/e1458a29-1c52-4d25-a4d2-009598020191.png" />
 
 *Image: The settings page of low-fi v4*
 
 From the earlier user research I observed that some users found the action-description mode rather cumbersome and wanted an AI action-guessing feature, so I added this feature in v4 too, letting the two interviewees try it and give feedback.
 
-<img width="829" height="1113" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/ff1d63be-0e0a-44ab-94fe-17f436fc8ffb" />
+<img width="829" height="1113" alt="image" src="assets/ff1d63be-0e0a-44ab-94fe-17f436fc8ffb.png" />
 
 *Image: The date-in-progress interface of low-fi v4*
 
-<img width="796" height="1128" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/f170f8e2-15ff-4311-b64f-66d8f9c75568" />
-<img width="775" height="1118" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/7197f5d7-5d13-4f19-a9ea-74e127e748e4" />
-<img width="810" height="1116" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/166719fc-2acf-45c0-8780-fa05a8c03755" />
-<img width="792" height="1085" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/77652478-230f-4cf4-9d9d-cb3279377e80" />
-<img width="808" height="1107" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/7d0b7a4c-c88a-4778-9fd7-1d0587f35b49" />
+<img width="796" height="1128" alt="image" src="assets/f170f8e2-15ff-4311-b64f-66d8f9c75568.png" />
+<img width="775" height="1118" alt="image" src="assets/7197f5d7-5d13-4f19-a9ea-74e127e748e4.png" />
+<img width="810" height="1116" alt="image" src="assets/166719fc-2acf-45c0-8780-fa05a8c03755.png" />
+<img width="792" height="1085" alt="image" src="assets/77652478-230f-4cf4-9d9d-cb3279377e80.png" />
+<img width="808" height="1107" alt="image" src="assets/7d0b7a4c-c88a-4778-9fd7-1d0587f35b49.png" />
 
 *Image: Other interfaces of low-fi v4*
 
@@ -289,17 +289,17 @@ The resulting table:
 
 This week, I carried out high-fidelity development on the basis of the earlier research.
 
-<img width="836" height="1142" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/bf8c0286-afa1-4619-b75b-ae030116958f" />
+<img width="836" height="1142" alt="image" src="assets/bf8c0286-afa1-4619-b75b-ae030116958f.png" />
 
 *Image: The home page of high-fi v2*
 
 You can see the interface hierarchy of high-fi v2 is clearer; the visual refinement is improved, so there's no longer the problem mentioned in the previous user interviews that the "black-and-white wireframe doesn't look like an app"; I added a function for users to create characters themselves; in the discover-date-scenes part, images show the relevant scenes, so users can choose more clearly and intuitively;
 
-<img width="831" height="1141" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/86728f6a-50ab-4791-bf45-a80326f7293b" />
+<img width="831" height="1141" alt="image" src="assets/86728f6a-50ab-4791-bf45-a80326f7293b.png" />
 
 *Image: The discover-scenes page of high-fi v2*
 
-<img width="794" height="1130" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/ac803a7f-e37e-48bc-b8b8-327a15750e25" />
+<img width="794" height="1130" alt="image" src="assets/ac803a7f-e37e-48bc-b8b8-327a15750e25.png" />
 
 *Image: The Date Records page of high-fi v2*
 
@@ -349,17 +349,17 @@ The literature ended up pointing me away from the colour itself and toward the s
 
 *Code: utils/image.js readImageFile reads a chosen avatar in the browser, center-crops and compresses it to a small square data URL on a canvas. The file never leaves the device and nothing is uploaded or sent over the network, so even avatar images stay local.*
 
-<img width="813" height="416" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/0a6e4a80-b663-41a5-aa21-cb8e922b1429" />
+<img width="813" height="416" alt="image" src="assets/0a6e4a80-b663-41a5-aa21-cb8e922b1429.png" />
 
 *Image: The purple date-opening text box of high-fi v2 that users criticised*
 
-<img width="812" height="617" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/f418ec73-14b1-4ca7-ab57-483c7b5e85cb" />
+<img width="812" height="617" alt="image" src="assets/f418ec73-14b1-4ca7-ab57-483c7b5e85cb.png" />
 
 *Image: The opening interface after revision*
 
-<img width="799" height="1155" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/dda5a56e-85e4-40c2-98cd-bad7620ddbd2" />
-<img width="820" height="1160" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/5a628894-2241-4fff-943d-3245ef9e72fb" />
-<img width="764" height="1155" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/c146e356-5977-4a35-9b4d-046783baf62e" />
+<img width="799" height="1155" alt="image" src="assets/dda5a56e-85e4-40c2-98cd-bad7620ddbd2.png" />
+<img width="820" height="1160" alt="image" src="assets/5a628894-2241-4fff-943d-3245ef9e72fb.png" />
+<img width="764" height="1155" alt="image" src="assets/c146e356-5977-4a35-9b4d-046783baf62e.png" />
 
 *3 images: The revised AI character-creation interface*
 
@@ -369,7 +369,7 @@ I kept updating my software, with the high-fidelity version iterating from v3 to
 
 Conversation links: https://share.gemini.google/bH6ikd1ZLEFa; https://share.gemini.google/fZ7grB5DIu32
 
-<img width="789" height="406" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/3beeda20-efc9-4843-829c-c8eec7a9ca42" />
+<img width="789" height="406" alt="image" src="assets/3beeda20-efc9-4843-829c-c8eec7a9ca42.png" />
 
 *Image: BGM added within the date*
 
@@ -379,7 +379,7 @@ Conversation links: https://share.gemini.google/bH6ikd1ZLEFa; https://share.gemi
 
 To test my current research results, I applied for and integrated Google Gemini AI's API, to verify whether, under this series of developments and designs of mine, the user and AI's date experience would actually improve. To stay consistent with the research theme, I connected Google Gemini's most ordinary free AI model.
 
-<img width="1652" height="617" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/cc163044-aeeb-48e5-a07a-7d0a8fcc6762" />
+<img width="1652" height="617" alt="image" src="assets/cc163044-aeeb-48e5-a07a-7d0a8fcc6762.png" />
 
 *Image: Applying for Google Gemini's free API access*
 
@@ -403,12 +403,12 @@ Cross-date memory was ultimately delivered through the editable local notes on t
 
 Relationship framing design: users can choose their relationship with the AI, and the relationship's progress is in the user's hands.
 
-<img width="2131" height="1132" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/36908863-b3df-449e-b2c5-2478c3d8245f" />
+<img width="2131" height="1132" alt="image" src="assets/36908863-b3df-449e-b2c5-2478c3d8245f.png" />
 
 Mementos: I added the private polaroid memento auto-created at the end of a date, auto-speak on every companion bubble, the cherish flag in favourites, and the user-controlled relationship frame label on Home (kept private, never sent to the model).
-<img width="822" height="1151" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/ea3d8f63-73b2-4e3b-81e5-93877882743a" />
+<img width="822" height="1151" alt="image" src="assets/ea3d8f63-73b2-4e3b-81e5-93877882743a.png" />
 
-<img width="799" height="1144" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/f4f4eb1d-40f7-4c29-9785-8bcf27e3f5c8" />
+<img width="799" height="1144" alt="image" src="assets/f4f4eb1d-40f7-4c29-9785-8bcf27e3f5c8.png" />
 
 After many rounds of testing, I made sure the program is basically bug-free and workable.
 
@@ -424,13 +424,13 @@ The same change also let the opening and closing become context-aware. When a BY
 
 I treat this as a pacing hypothesis rather than evidence of a stronger attachment. It implements the intent of DP10 and DP11, the delays are kept short and bounded to avoid frustration, and the small-sample walkthroughs can indicate whether the rhythm feels natural but cannot measure that effect at scale.
 
-<img width="880" height="855" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/c8ddf985-8bd4-43e2-9e98-dea4c6ebcd91" />
+<img width="880" height="855" alt="image" src="assets/c8ddf985-8bd4-43e2-9e98-dea4c6ebcd91.png" />
 *Image: The companion's "is typing" bubble shown while a response is being generated, giving a visible expectation signal during the wait.*
 
-<img width="826" height="213" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/18de2347-122c-487d-9a9e-827d14f40796" />
+<img width="826" height="213" alt="image" src="assets/18de2347-122c-487d-9a9e-827d14f40796.png" />
 *Image: A companion line revealing character by character, captured mid-reveal; punctuation holds give the rhythm a breathing quality.*
 
 **A date in full: how narration, voice, text and action interleave**  
 A Night Walk date in progress, showing the fully interleaved conversation. The opening narration sits in a rounded pink bubble, companion spoken lines appear in white bubbles with inline voice chips, the user's own line is the pink bubble, and a separate italic action ("Gently take your arm") captures the user's Line-plus-action input. The optional action field stays distinct from the message box so actions remain explicit rather than being guessed by the model. Together these layers reproduce the natural back-and-forth of voice, text and action that the Phase 1 "aliveness" discussion called for, while the explicit action entry answers the reliability concern raised in the walkthroughs.
-<img width="824" height="1156" alt="image" src="https://git.arts.ac.uk/user-attachments/assets/256aa84c-2a19-452c-b627-7dc1f17b758d" />
+<img width="824" height="1156" alt="image" src="assets/256aa84c-2a19-452c-b627-7dc1f17b758d.png" />
 *Image: Inside a date: the full conversation in one view*
